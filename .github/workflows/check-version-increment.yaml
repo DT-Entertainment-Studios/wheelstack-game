@@ -10,16 +10,16 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout new
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   path: new
             - name: Checkout old
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   path: old
                   ref: refs/heads/main
             - name: Setup Node.js
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@v7
             - name: Download script
               run: |
                   curl --silent --output check-version-increment.sh \

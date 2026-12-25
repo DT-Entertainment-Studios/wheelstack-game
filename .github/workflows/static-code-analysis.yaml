@@ -9,7 +9,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Get cache
-              uses: actions/cache/restore@v4
+              uses: actions/cache/restore@v6
               with:
                   path: /media/saved-cache
                   key: wheelstack-game-build-cache-${{ github.run_id }}
@@ -27,7 +27,7 @@ jobs:
                       rm /media/saved-cache/*.tar.zst
                   fi
             - name: Checkout
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
             - name: Download script
               run: |
                 curl --silent --output /usr/local/bin/static-code-analysis.sh \
@@ -61,7 +61,7 @@ jobs:
                       gh cache delete "$CACHE"
                   done
             - name: Set cache
-              uses: actions/cache/save@v4
+              uses: actions/cache/save@v6
               with:
                   path: /media/saved-cache
                   key: wheelstack-game-build-cache-${{ github.run_id }}
