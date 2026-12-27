@@ -27,3 +27,4 @@ package-lock.json
 
 # exclude
 !.vscode/launch.json
+!frontend/package-lock.json

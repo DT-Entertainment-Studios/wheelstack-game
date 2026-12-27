@@ -1,0 +1,19 @@
+{
+	admin off
+}
+
+(player) {
+	@backend path /api /api/* /presence /play
+	reverse_proxy @backend backend:8080 {
+		header_up X-Forwarded-User {args[0]}
+	}
+	reverse_proxy frontend:8081
+}
+
+:8000 {
+	import player arteon
+}
+
+:8001 {
+	import player beetle
+}

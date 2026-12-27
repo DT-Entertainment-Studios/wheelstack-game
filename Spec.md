@@ -127,8 +127,8 @@ Never allow a takeback after resignation.
 1. Identify the requesting player's latest drop and show exactly which wheels would be
    removed. Mark that drop's request as used. Allow only one pending request. Block new
    drops, other requests and replay actions until it is resolved.
-2. Ask the opponent for consent. Locally, first prompt the requester to hand over the
-   controls to the named opponent. Handing over is not approval.
+2. Ask the opponent for consent. On one computer, immediately address the question to
+   the opponent by name. Require an explicit decision.
 3. Apply exactly one of these outcomes:
 
    | Decision | Effect |
@@ -166,16 +166,17 @@ prompts and results. Carry the workshop theme from the start page and room throu
 and the result screen. Use a tire rack for the board and show the player's wheel beside
 their name, turn indicator and score.
 
-Distinguish a perforated steel wheel („Stahlfelge“) from a spoked alloy wheel („Alufelge“)
-by shape, not just color. Use outlines or connecting marks for scoring and winning lines
-without hiding the wheel designs. Pair visual states with text, for example „Gast ist am
-Zug“, „Zug zurücknehmen?“ and „Unentschieden“. A player must be able to identify ownership,
-the turn and highlighted lines in grayscale.
+Illustrate both game pieces with alloy rims. Give player 1 five broad spokes painted
+Pure Orange (RAL 2004) and player 2 ten narrow spokes painted Signal Blue (RAL 5005).
+Use outlines or connecting marks for scoring and winning lines without hiding the wheel
+designs. Pair visual states with text, for example „Gast ist am Zug“, „Zug zurücknehmen?“
+and „Unentschieden“. A player must be able to identify ownership, the turn and highlighted
+lines in grayscale.
 
 Use Material Web components, Tabler icons and corporate design tokens for color, typography
-and shape. Use a white page surface in light mode. Reserve orange for at most one call to
-action per view, active navigation and chart highlights. Use black text on orange. Do not
-use accent color to distinguish players.
+and shape. Use a white page surface in light mode. Rim paint is part of the game artwork,
+not an interface accent. In the interface, reserve orange for at most one call to action
+per view, active navigation and chart highlights. Use black text on orange.
 
 ## Technical requirements
 
@@ -199,8 +200,8 @@ use accent color to distinguish players.
 
 ### Integration checks
 
-1. Refresh a local game at a handover prompt. The same account sees the same decision,
-   not a new game. A different account cannot retrieve it.
+1. Refresh a local game with a pending takeback. The same account immediately sees the
+   same consent question, not a new game. A different account cannot retrieve it.
 2. Join online by code, disconnect on your turn and return with the same ID. The board
    and turn must match. Repeat with the other player resigning while you are away. On
    return you see a win by resignation, with no takeback available.

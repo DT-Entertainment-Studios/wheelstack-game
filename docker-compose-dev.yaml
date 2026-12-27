@@ -1,0 +1,41 @@
+services:
+    backend:
+        image: cosmtrek/air
+        working_dir: /media/workdir
+        command: >-
+            --tmp_dir /tmp/air
+            --build.cmd "go build -o /tmp/wheelstack ./cmd/wheelstack"
+            --build.entrypoint /tmp/wheelstack
+            --build.args_bin=--source-address=0.0.0.0:8080
+        environment:
+            air_wd: /media/workdir
+            GOTOOLCHAIN: auto
+            GOCACHE: /media/cache/go/cache
+            GOPATH: /media/cache/go/path
+        volumes:
+            - ./backend:/media/workdir:ro
+            - backend-cache:/media/cache
+
+    frontend:
+        image: node:26-slim
+        working_dir: /media/workdir
+        command: sh -c 'npm ci && npm run dev'
+        volumes:
+            - ./frontend:/media/workdir
+            - frontend-cache:/root/.npm
+            - node-modules:/media/workdir/node_modules
+            - svelte-kit:/media/workdir/.svelte-kit
+
+    reverse-proxy:
+        image: caddy:2
+        ports:
+            - "127.0.0.1:8000:8000"
+            - "127.0.0.1:8001:8001"
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+volumes:
+    backend-cache:
+    frontend-cache:
+    node-modules:
+    svelte-kit:
