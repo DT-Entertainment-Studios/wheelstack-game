@@ -1,0 +1,46 @@
+name: Version bump
+
+on:
+    pull_request_target:
+        branches: [main]
+        types: [opened, reopened, synchronize, edited, labeled, unlabeled, closed]
+
+permissions: {}
+
+jobs:
+    preview:
+        if: >-
+            github.event.pull_request.state == 'open' &&
+            github.event.action != 'closed' &&
+            ((github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
+            github.event.label.name == 'breaking-change')
+        runs-on: ubuntu-latest
+        environment: version-bump
+        concurrency:
+            group: version-preview-${{ github.event.pull_request.number }}
+            cancel-in-progress: false
+        steps:
+            # Replace both placeholders with the same reviewed full commit SHA before use.
+            - uses: mbT-Infrastructure/github-action-version-bump@v0.1.0
+              id: version
+              with:
+                  mode: pr
+                  client-id: ${{ vars.BUMP_VERSION_APP_CLIENT_ID }}
+                  app-slug: ${{ vars.BUMP_VERSION_APP_SLUG }}
+                  private-key: ${{ secrets.BUMP_VERSION_APP_PRIVATE_KEY }}
+
+    bump:
+        if: github.event.action == 'closed' && github.event.pull_request.merged == true
+        runs-on: ubuntu-latest
+        environment: version-bump
+        concurrency:
+            group: bump-version-main
+            queue: max
+        steps:
+            - uses: mbT-Infrastructure/github-action-version-bump@v0.1.0
+              id: version
+              with:
+                  mode: bump
+                  client-id: ${{ vars.BUMP_VERSION_APP_CLIENT_ID }}
+                  app-slug: ${{ vars.BUMP_VERSION_APP_SLUG }}
+                  private-key: ${{ secrets.BUMP_VERSION_APP_PRIVATE_KEY }}
