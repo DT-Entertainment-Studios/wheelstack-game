@@ -22,7 +22,7 @@ COPY --from=builder /root/builder/bin /usr/bin
 COPY --from=builder /root/builder/static /opt/wheelstack/static
 
 ENV LOG_LEVEL="info"
-ENV PORT="8080"
+ENV SOURCE_ADDRESS=0.0.0.0:8080
 ENV STATIC_DIR="/opt/wheelstack/static"
 
 EXPOSE 8080

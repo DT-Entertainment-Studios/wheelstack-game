@@ -34,6 +34,8 @@ Use Go 1.27.3 or later and Node 26 with npm. From the repository root:
 ```
 
 The Go process listens on `127.0.0.1:8080` and serves `../frontend/build` from `backend/`.
+Set `STATIC_DIR` to serve from another directory. Unset, empty, or whitespace-only means
+the default. A non-empty value that is missing or not a directory fails at startup.
 Keep that working directory and run one instance. All seats, invitations and rounds live in
 memory. Restarting loses them.
 The server has **no login implementation**. Missing or blank identity returns 401 on every route.
@@ -45,6 +47,9 @@ assets, `/room/*`, `/api/*`, `/presence` and `/play`. Strip any inbound `X-Forwa
 replace it with exactly one stable, nonempty, unique authenticated user ID (not the display name).
 Use a non-sensitive ID suitable for showing to other players. Do not expose port 8080 to clients
 or untrusted local processes. The application trusts this header, not a token or cookie.
+Set `SOURCE_ADDRESS` (HOST:PORT) to override the listen address without a flag, for example
+`SOURCE_ADDRESS=0.0.0.0:8080` binds all interfaces. An explicit `--source-address` flag
+wins over the env var.
 Terminate TLS at the proxy, validate Host, preserve the public Host and Origin, and forward WebSocket
 upgrades on both socket paths, including query strings. Set the idle timeout above 60 seconds.
 Do not cache responses. Serve at the origin root. Use one active tab per user.
